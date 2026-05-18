@@ -10,7 +10,11 @@ DepthMap/
 ├── inference.py            # 推理工具和接口
 ├── example.py             # 单图像处理示例
 ├── batch_process.py       # 批量处理脚本
+├── generate_depth_maps.py  # 生成训练数据集深度图
+├── visualize_all.py       # 批量可视化深度图
+├── visualize_depth.py     # 单图可视化深度图
 ├── config.yaml            # 配置文件
+├── weight/                # 本地模型权重(可选)
 └── README.md              # 本文档
 ```
 
@@ -95,6 +99,48 @@ python example.py \
     --output_dir ./output \
     --save_visualization
 ```
+
+### 方式 4: 生成训练数据集深度图 (批量生成)
+
+用于为训练数据集批量生成深度图,输出为numpy格式:
+
+```bash
+python generate_depth_maps.py
+```
+
+**功能说明:**
+- 自动从 `datasets/train/clean_images/` 读取所有 `.jpg` 图片
+- 使用 **ViT-Small** 模型生成深度图(速度快,适合大量数据)
+- 输出到 `datasets/depmaps/` 目录,文件名为 `{原图名}_depth.npy`
+- 支持进度显示和错误处理
+- 输出格式: numpy数组,深度值单位为米
+
+**输出示例:**
+```
+datasets/depmaps/
+├── 000162_depth.npy  (8000x图片生成8000个深度图)
+├── 000314_depth.npy
+├── 000468_depth.npy
+└── ...
+```
+
+**性能:**
+- 处理8000张图片约需12分钟 (约0.09秒/张)
+- 平均GPU显存占用较低
+
+### 方式 5: 批量可视化深度图
+
+将生成的numpy深度图转换为彩色可视化图像:
+
+```bash
+python visualize_all.py
+```
+
+**功能说明:**
+- 从 `datasets/depmaps/` 读取所有 `*_depth.npy` 文件
+- 生成彩色深度图可视化(使用JET colormap)
+- 输出到 `datasets/depmaps/visualizations/` 目录
+- 支持进度显示
 
 ## API 参考
 
