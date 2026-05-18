@@ -1,0 +1,60 @@
+# Metric3D Configuration File
+# Reference: https://github.com/YvanYin/Metric3D
+
+model:
+  # Available backbones: vits (ViT-Small), vitl (ViT-Large), vitg2 (ViT-Giant2)
+  backbone: vitl
+  
+  # Whether to load pretrained weights
+  pretrained: true
+  
+  # Input image size for model (height, width)
+  input_size: [616, 1064]
+
+inference:
+  # Device for inference ('cuda' or 'cpu')
+  device: cuda
+  
+  # Whether to return surface normals
+  return_normal: true
+  
+  # Depth clamping range (in meters)
+  depth_min: 0.5
+  depth_max: 300.0
+  
+  # Batch size for inference
+  batch_size: 1
+
+preprocessing:
+  # ImageNet normalization mean and std
+  mean: [123.675, 116.28, 103.53]
+  std: [58.395, 57.12, 57.375]
+  
+  # Canonical camera focal length
+  canonical_focal: 1000.0
+
+output:
+  # Visualization method: 'tensorboard', 'colorful', or 'grayscale'
+  visualization: colorful
+  
+  # Output formats: ['numpy', 'png', 'pfm']
+  format: numpy
+  
+  # Depth scale factor
+  scale: 1.0
+
+backbones:
+  vits:
+    description: "ViT-Small backbone - fastest, lowest memory"
+    encoder_dim: 384
+    params: ~20M
+  
+  vitl:
+    description: "ViT-Large backbone - balanced speed and accuracy"
+    encoder_dim: 1024
+    params: ~300M
+  
+  vitg2:
+    description: "ViT-Giant2 backbone - highest accuracy, slowest"
+    encoder_dim: 1536
+    params: ~1200M
