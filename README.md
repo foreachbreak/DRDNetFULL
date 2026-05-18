@@ -1,6 +1,6 @@
 # Metric3D 深度图批量生成
 
-使用 [Metric3D](https://github.com/YvanYin/Metric3D) 深度估计模型批量生成训练数据集深度图。
+使用 [Metric3D](https://github.com/YvanYin/Metric3D) 深度估计模型批量生成DRDNet训练数据集深度图。
 
 ## 安装
 
